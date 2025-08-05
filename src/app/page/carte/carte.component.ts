@@ -58,12 +58,6 @@ export class CarteComponent {
       type: 'Plat',
     },
     {
-      name: 'Cassoulet',
-      price: '24',
-      description: 'Cassoulet de porc noir Gascon',
-      type: 'Plat',
-    },
-    {
       name: 'Saucisse',
       price: '12',
       description: 'Saucisse grillée servie avec frite maison et salade',
