@@ -1,28 +1,38 @@
+@import '../../../variables';
+
 .supplier-container {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
+  gap: 16px;
   padding: 20px;
   overflow: auto;
-  max-height: 700px;
+  // max-height supprimé — le contenu s'affiche en entier sans coupure
+  box-sizing: border-box;
 }
 
-mat-toolbar{
+mat-toolbar {
   justify-content: space-between;
 }
 
 mat-card {
-  width: 300px;
-  margin: 10px;
+  // Largeur fluide avec max-width : s'adapte à toutes les tailles d'écran
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 mat-card-title {
-  color: #248627bd; /* Deep Purple */
+  color: $forest-green; /* Forest Green */
 }
 
 @media screen and (max-width: 450px) {
   span {
     font-size: 16px;
+  }
+
+  mat-card {
+    max-width: 100%;
   }
 }

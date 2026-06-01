@@ -14,7 +14,8 @@
     </div>
 
     <nav class="flex-nav">
-        <button *ngFor="let item of navItems; let i = index" class="nav-item" [attr.data-info]="item.title"
+        <button *ngFor="let item of navItems; let i = index" class="nav-item"
+            [attr.data-info]="item.title" [attr.aria-label]="item.title"
             (click)="openDialog(item)" [style.--item-index]="i">
             <div class="nav-content">
                 <img [src]="item.icon" [alt]="item.title" class="nav-icon">

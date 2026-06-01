@@ -3,7 +3,9 @@
 :host {
     display: flex;
     flex-direction: column;
+    // Fallback dvh : corrige la hauteur sur mobile (barre de navigation navigateur)
     height: 100vh;
+    height: 100dvh;
     font-family: 'Poppins', sans-serif;
     background-color: $background-color;
 }
@@ -16,7 +18,6 @@ mat-toolbar {
     background: $forest-green;
     color: $pale-gold;
     box-shadow: 0 4px 6px rgba($dark-gray, 0.2);
-
 }
 
 .instagram-container {
@@ -83,14 +84,14 @@ mat-toolbar {
 
 .instagram-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    // auto-fill + minmax(280px) : le grid gère l'espace équitablement sans contraintes de largeur max
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 30px;
     padding-bottom: 30px;
     max-width: 1600px;
     margin: 0 auto;
 }
 
-// Dans instagram.component.scss
 .instagram-post {
     background: white;
     border-radius: 12px;
@@ -103,11 +104,9 @@ mat-toolbar {
         box-shadow: 0 12px 30px rgba($dark-gray, 0.15);
     }
 
+    // portrait-post : le grid gère l'espace, pas de contrainte de largeur fixe
     &.portrait-post {
-        // Spécifique aux posts avec médias portrait
-        max-width: 350px;
-        margin-left: auto;
-        margin-right: auto;
+        // max-width et margin auto supprimés — layout délégué au grid
     }
 }
 
@@ -115,7 +114,7 @@ mat-toolbar {
     position: relative;
     width: 100%;
     overflow: hidden;
-    background-color: black; // Noir au lieu de gris clair
+    background-color: black;
 
     img {
         width: 100%;
@@ -127,8 +126,6 @@ mat-toolbar {
 
     &.portrait-video {
         .video-wrapper {
-
-            // Surcharger la bande noire par défaut
             video {
                 width: 100%;
                 max-height: none;
@@ -136,8 +133,6 @@ mat-toolbar {
             }
 
             .video-overlay {
-
-                // Réduire la taille du bouton play pour les vidéos portrait
                 .play-icon {
                     font-size: 50px;
                     height: 50px;
@@ -202,7 +197,7 @@ mat-toolbar {
     video {
         width: 100%;
         display: block;
-        background-color: black; // Fond noir pour les barres letterbox/pillarbox
+        background-color: black;
     }
 
     .video-overlay {
@@ -278,24 +273,23 @@ mat-toolbar {
         line-height: 1.5;
         margin: 0;
         transition: max-height 0.3s ease;
-        
+
         &.expanded {
-          // Assez d'espace pour afficher tout le texte
-          max-height: 1000px;
+            max-height: 1000px;
         }
-        
+
         .read-more, .read-less {
-          display: inline-block;
-          color: $rusty-orange;
-          margin-left: 5px;
-          font-weight: 600;
-          cursor: pointer;
-          
-          &:hover {
-            text-decoration: underline;
-          }
+            display: inline-block;
+            color: $rusty-orange;
+            margin-left: 5px;
+            font-weight: 600;
+            cursor: pointer;
+
+            &:hover {
+                text-decoration: underline;
+            }
         }
-      }
+    }
 
     .post-caption-expanded {
         font-size: 0.95rem;
@@ -373,7 +367,7 @@ mat-toolbar {
     }
 }
 
-// Animations
+// Animations — enveloppées dans no-preference pour respecter les préférences utilisateur
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -387,8 +381,20 @@ mat-toolbar {
 }
 
 .fade-in {
-    animation: fadeIn 0.6s ease forwards;
     opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .fade-in {
+        animation: fadeIn 0.6s ease forwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in {
+        animation: none;
+        opacity: 1;
+    }
 }
 
 // Titre de la barre d'outils adaptative
@@ -426,7 +432,7 @@ mat-toolbar {
 
     @media screen and (min-width: 992px) {
         flex-direction: row;
-        align-items: flex-start; // Aligner les éléments en haut
+        align-items: flex-start;
     }
 }
 
@@ -435,13 +441,13 @@ mat-toolbar {
     position: relative;
 
     @media screen and (min-width: 992px) {
-        flex: 2; // Prend plus d'espace quand il n'y a pas de commentaire
-        max-width: none; // Supprime la restriction de 60%
+        flex: 2;
+        max-width: none;
     }
 
     &.portrait-video {
         align-self: center;
-        max-width: 500px; // Largeur max pour les vidéos portrait
+        max-width: 500px;
 
         @media screen and (min-width: 992px) {
             flex: 1;
@@ -466,12 +472,10 @@ mat-toolbar {
     display: flex;
     flex-direction: column;
 
-    // S'il n'y a pas de contenu, minimiser l'espace
     &:empty {
         display: none;
     }
 
-    // Si uniquement la date est présente
     &:only-child {
         padding: 15px;
     }
@@ -502,7 +506,6 @@ mat-toolbar {
 
 // Media Queries supplémentaires
 @media screen and (max-width: 768px) {
-
     .featured-title {
         font-size: 1.4rem;
         padding: 12px 20px;
@@ -531,36 +534,7 @@ mat-toolbar {
     .featured-media {
         min-height: 250px;
     }
-}
 
-@media screen and (max-width: 330px) {
-    .toolbar-title {
-        font-size: 0.9rem;
-    }
-}
-
-// Media Queries
-@media screen and (min-width: 1200px) {
-    .instagram-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media screen and (min-width: 992px) and (max-width: 1199px) {
-    .instagram-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media screen and (max-width: 991px) {
-    .instagram-grid {
-        grid-template-columns: repeat(1, 1fr);
-        max-width: 500px;
-        margin: 0 auto;
-    }
-}
-
-@media screen and (max-width: 480px) {
     .instagram-container {
         padding: 15px;
     }
@@ -576,9 +550,34 @@ mat-toolbar {
     }
 }
 
-// Pour la réduction de mouvement
-@media (prefers-reduced-motion: reduce) {
+@media screen and (max-width: 330px) {
+    .toolbar-title {
+        font-size: 0.9rem;
+    }
+}
 
+// Grille fixe sur grands écrans (fallback si auto-fill ne suffit pas)
+@media screen and (min-width: 1200px) {
+    .instagram-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+    .instagram-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .instagram-grid {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+// Réduit le mouvement
+@media (prefers-reduced-motion: reduce) {
     .instagram-post,
     .instagram-post:hover {
         transform: none;
@@ -587,10 +586,5 @@ mat-toolbar {
 
     img:hover {
         transform: none;
-    }
-
-    .fade-in {
-        animation: none;
-        opacity: 1;
     }
 }

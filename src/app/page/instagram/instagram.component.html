@@ -17,7 +17,8 @@
         <div class="featured-content">
             <div class="featured-media" [ngClass]="{'portrait-video': featuredPostIsPortrait}">
                 <div class="video-wrapper">
-                    <video controls preload="metadata" poster="{{featuredPost.thumbnail_url}}" #featuredVideo
+                    <video controls preload="metadata" playsinline muted
+                        poster="{{featuredPost.thumbnail_url}}" #featuredVideo
                         (loadedmetadata)="checkVideoOrientation($event, true)">
                         <source [src]="featuredPost.media_url" type="video/mp4">
                         Votre navigateur ne supporte pas la lecture de vidéos.
@@ -66,7 +67,8 @@
 
                     <!-- Vidéo  -->
                     <div *ngIf="post.media_type === 'VIDEO'" class="video-wrapper">
-                        <video controls preload="metadata" poster="{{post.thumbnail_url}}" #videoElement
+                        <video controls preload="metadata" playsinline muted
+                            poster="{{post.thumbnail_url}}" #videoElement
                             (loadedmetadata)="checkVideoOrientation($event, false, i)">
                             <source [src]="post.media_url" type="video/mp4">
                             Votre navigateur ne supporte pas la lecture de vidéos.

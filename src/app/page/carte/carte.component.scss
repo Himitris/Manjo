@@ -4,7 +4,9 @@
   font-family: 'Poppins', sans-serif;
   display: flex;
   flex-direction: column;
-  height: 100vh; // Gardons cette hauteur pour ce composant spécifique
+  // Fallback dvh : corrige la hauteur sur mobile (barre de navigation navigateur)
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background-color: $background-color;
 }
@@ -38,7 +40,8 @@ mat-toolbar {
   width: 100%;
   padding: 20px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  // minmax(300px, 1fr) évite le débordement horizontal sur mobile
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 25px;
   overflow-y: auto;
   box-sizing: border-box;
@@ -51,7 +54,8 @@ mat-toolbar {
   transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
-  min-height: 450px;
+  // min-height retiré — la carte s'adapte à son contenu
+  min-height: auto;
   overflow: hidden;
 
   &:hover {
@@ -159,15 +163,18 @@ p {
   }
 }
 
-@media screen and (max-width: 480px) {
-  mat-toolbar span {
-    font-size: 1.5rem;
-  }
-
+// Colonne unique sous 600px pour éviter le débordement
+@media screen and (max-width: 600px) {
   .menu-container {
     grid-template-columns: 1fr;
     padding: 10px;
     gap: 15px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  mat-toolbar span {
+    font-size: 1.5rem;
   }
 
   mat-card-title {
