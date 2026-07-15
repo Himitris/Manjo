@@ -1,41 +1,45 @@
-// src/_variables.scss
+// src/_variables.scss — Charte "Rivière & Châtaignier" · 2026
 
-// ── Couleurs ──────────────────────────────────────────────────────────────────
-$dark-gray: #6a645a;
-$pale-gold: #e3cd8b;
-$forest-green: #5d7052;
-$rusty-orange: #c18845;
-$peach: #f0be86;
-$background-color: #f8f5f0;
+// ── Palette principale ────────────────────────────────────────────────────────
+$moss:       #2f4434;   // vert mousse — primaire, headers
+$sage:       #7f9c81;   // vert sauge — accents, hover
+$brass:      #c2a04a;   // laiton doré — filets, prix, CTA carte
+$terracotta: #b5583c;   // terre cuite — CTA payer
+$cream:      #f4efe4;   // crème lin — fond principal
+$paper:      #faf7f0;   // papier blanc chaud — fond cartes
+$sand:       #ece3d1;   // sable — fond sections internes
+$truffle:    #1c1813;   // noir truffe — textes titres
+$stone:      #574f44;   // pierre — textes corps
+
+// ── Typographie ───────────────────────────────────────────────────────────────
+$font-display: 'Yeseva One', serif;
+$font-body:    'Spectral', Georgia, serif;
+$font-mono:    'Spline Sans Mono', monospace;
+
+// ── Échelle typographique (mobile-first) ──────────────────────────────────────
+$step-xs: .8125rem;                     // 13 · légendes, sur-titres
+$step-sm: .9375rem;                     // 15 · corps
+$step-md: 1.125rem;                     // 18 · intro
+$step-xl: clamp(2.6rem, 12vw, 4.4rem); // titres hero
 
 // ── Espacements ───────────────────────────────────────────────────────────────
-$spacing-xs: 4px;
-$spacing-sm: 8px;
-$spacing-md: 16px;
-$spacing-lg: 24px;
-$spacing-xl: 32px;
+$spacing-xs:  4px;
+$spacing-sm:  8px;
+$spacing-md:  16px;
+$spacing-lg:  24px;
+$spacing-xl:  32px;
 $spacing-xxl: 48px;
 
-// ── Échelle typographique ─────────────────────────────────────────────────────
-$font-size-xs: 0.75rem;
-$font-size-sm: 0.875rem;
-$font-size-base: 1rem;
-$font-size-md: 1.125rem;
-$font-size-lg: 1.25rem;
-$font-size-xl: 1.5rem;
-$font-size-xxl: 2rem;
-$font-size-hero: 3rem;
-
 // ── Rayons ────────────────────────────────────────────────────────────────────
-$radius-sm: 6px;
-$radius-md: 12px;
-$radius-lg: 20px;
+$radius-sm:   6px;
+$radius-md:   13px;
+$radius-lg:   20px;
 $radius-pill: 50px;
 
 // ── Ombres ────────────────────────────────────────────────────────────────────
-$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
-$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.18);
+$shadow-sm: 0 2px 8px rgba($truffle, 0.07);
+$shadow-md: 0 4px 16px rgba($truffle, 0.11);
+$shadow-lg: 0 8px 32px rgba($truffle, 0.17);
 
 // ── Transitions ───────────────────────────────────────────────────────────────
 $transition-fast: 0.2s ease;
@@ -50,6 +54,6 @@ $bp-lg: 1024px;
 $bp-xl: 1280px;
 
 // ── Mixins responsive ─────────────────────────────────────────────────────────
-@mixin mobile  { @media (max-width: #{$bp-md - 1px})                          { @content; } }
+@mixin mobile  { @media (max-width: #{$bp-md - 1px})                            { @content; } }
 @mixin tablet  { @media (min-width: #{$bp-md}) and (max-width: #{$bp-lg - 1px}) { @content; } }
-@mixin desktop { @media (min-width: #{$bp-lg})                                 { @content; } }
+@mixin desktop { @media (min-width: #{$bp-lg})                                   { @content; } }

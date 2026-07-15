@@ -3,17 +3,11 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { MatDialogModule } from '@angular/material/dialog';
-import { MatButtonModule } from '@angular/material/button';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { HomeComponent } from './page/home/home.component';
-import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatCardModule } from '@angular/material/card';
-import { MatListModule } from '@angular/material/list';
 import { PayerComponent } from './page/payer/payer.component';
 import { EventComponent } from './page/event/event.component';
-import { AvisComponent } from './page/avis/avis.component';
-import { FournisseurComponent } from './page/fournisseur/fournisseur.component';
 import { RestaurantComponent } from './page/restaurant/restaurant.component';
 import { ActiviteComponent } from './page/activite/activite.component';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,6 +17,9 @@ import { HttpClientModule } from '@angular/common/http';
 import { InstagramComponent } from './page/instagram/instagram.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { SectionHeaderComponent } from './shared/section-header/section-header.component';
+import { FooterComponent } from './shared/footer/footer.component';
+import { ScrollRevealDirective } from './shared/scroll-reveal/scroll-reveal.directive';
 
 @NgModule({
   declarations: [
@@ -30,22 +27,19 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     HomeComponent,
     PayerComponent,
     EventComponent,
-    AvisComponent,
-    FournisseurComponent,
     RestaurantComponent,
     ActiviteComponent,
     ManjocarnComponent,
     CarteComponent,
     InstagramComponent,
+    SectionHeaderComponent,
+    FooterComponent,
+    ScrollRevealDirective,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    MatDialogModule,
-    MatButtonModule,
-    MatToolbarModule,
     MatCardModule,
-    MatListModule,
     MatIconModule,
     HttpClientModule,
     MatProgressSpinnerModule,

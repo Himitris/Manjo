@@ -1,353 +1,377 @@
 @import '../../../variables';
 
-// Variables locales
-$shadow-text: 2px 2px 0 $dark-gray, 4px 4px 0 rgba($dark-gray, 0.7);
-$overlay-bg: rgba(0, 0, 0, 0.4);
-$nav-item-bg: rgba(255, 255, 255, 0.15);
-$nav-item-border: 2px solid rgba(255, 255, 255, 0.3);
+:host { display: block; }
 
-// Mixins
-@mixin flex-center {
+// ── Barre de navigation sticky ────────────────────────────────────────────────
+// Sur mobile la barre garde son état plat/compact d'origine (le repère de
+// marque et l'effet "shrink on scroll" ci-dessous sont réservés au
+// desktop/tablette — @media (min-width: $bp-md) — pour ne pas perturber la
+// bottom tab bar mobile qui reste le point d'entrée principal en dessous).
+.mj-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-@mixin hover-effect {
-  transition: $transition-base;
-  &:hover {
-    transform: translateY(-10px) scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  }
-}
-
-// Base styles
-:host {
-  display: block;
-  font-family: "Roboto", sans-serif;
-  color: #fcf9ef;
-  // overflow: hidden retiré — le fullscreen-wrapper gère son propre layout
-}
-
-.fullscreen-wrapper {
-  // Fallback dvh : corrige la hauteur sur mobile (barre de navigation navigateur)
-  height: 100vh;
-  height: 100dvh;
-  width: 100%;
-  overflow: hidden;
-  // background-attachment: scroll — iOS ne supporte pas fixed (glitches visuels)
-  background: url("/assets/bg.webp") no-repeat center center scroll;
-  background-size: cover;
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  position: relative;
-  padding: clamp(0.5rem, 3vw, 2rem);
-  box-sizing: border-box;
+  gap: 1rem;
+  padding: .75rem 1.25rem;
+  background: rgba($moss, .96);
+  box-shadow: $shadow-sm;
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: $overlay-bg;
-    z-index: 1;
-  }
-}
+  @media (min-width: $bp-md) {
+    padding: 1.25rem 1.25rem;
+    background: rgba($moss, .75);
+    box-shadow: none;
 
-.content-overlay {
-  text-align: center;
-  z-index: 2;
-  margin-top: clamp(1rem, 5vh, 3rem);
-  padding: 0 1rem;
-  width: 100%;
-}
-
-// Title styling
-.rustic-title {
-  font-family: "Cabin Sketch", cursive;
-  font-size: clamp(2.5rem, 8vw, 6rem);
-  font-weight: 700;
-  color: $pale-gold;
-  text-align: center;
-  position: relative;
-  margin: 0 auto;
-  padding: clamp(5px, 2vw, 20px);
-  text-shadow: $shadow-text;
-  max-width: 90%;
-
-  &::after {
-    content: "Guinguette";
-    display: block;
-    font-family: "Amatic SC", cursive;
-    font-size: clamp(1.2rem, 4vw, 2.5rem);
-    color: $peach;
-    text-shadow: 1px 1px 2px rgba($dark-gray, 0.3);
-    letter-spacing: 2px;
-    margin-top: clamp(5px, 1vw, 10px);
-    transform: translateY(10px);
-    transition: $transition-base;
-  }
-
-  .letter {
-    display: inline-block;
-    transition: $transition-base;
-  }
-
-  &:hover {
-    .letter {
-      &:nth-child(odd) {
-        transform: translateY(-5px) rotate(-5deg);
-        color: $rusty-orange;
-      }
-      &:nth-child(even) {
-        transform: translateY(5px) rotate(5deg);
-        color: $forest-green;
-      }
-    }
+    // Liseré décoratif façon guirlande : brillant aux deux extrémités,
+    // qui s'atténue au centre — plus discret qu'une bordure/ombre plate.
     &::after {
-      transform: translateY(15px);
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, $brass, transparent 50%, $brass);
+      opacity: .6;
+      pointer-events: none;
+    }
+
+    &.mj-nav-bar--scrolled {
+      padding: .75rem 1.25rem;
+      background: rgba($moss, .97);
+      box-shadow: $shadow-sm;
     }
   }
 }
 
-// Navigation
-.flex-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(0.5rem, 2vw, 1rem);
-  width: 100%;
-  z-index: 2;
-  padding: clamp(0.5rem, 2vw, 1rem);
-  margin-bottom: clamp(1rem, 5vh, 3rem);
-  max-width: 1200px;
+@media (min-width: $bp-md) and (prefers-reduced-motion: no-preference) {
+  .mj-nav-bar {
+    transition: padding $transition-base, background-color $transition-base, box-shadow $transition-base;
+  }
 }
 
-.nav-item {
-  flex: 1 1 clamp(80px, 20%, 180px);
-  max-width: 180px;
+.mj-nav-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: $font-display;
+  font-size: 1.1rem;
+  color: $cream;
+  flex-shrink: 0;
+  text-decoration: none;
+
+  @media (min-width: $bp-md) {
+    font-size: 1.35rem;
+  }
+}
+
+.mj-nav-bar__brand-icon {
+  display: none;
+  color: $brass;
+
+  @media (min-width: $bp-md) {
+    display: block;
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+  }
+}
+
+.mj-nav-bar__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.mj-nav-bar__brand-name {
+  letter-spacing: .03em;
+}
+
+.mj-nav-bar__brand-baseline {
+  display: none;
+
+  @media (min-width: $bp-md) {
+    display: block;
+    font-family: $font-mono;
+    font-size: $step-xs;
+    letter-spacing: .06em;
+    color: rgba($cream, .6);
+  }
+}
+
+.mj-nav-bar__links {
+  display: flex;
+  // Resserré (.25rem → .15rem) pour compenser le texte des liens agrandi à
+  // $step-sm : limite le débordement horizontal sur tablette étroite
+  // (~768px) sans revenir à $step-xs. Le scroll horizontal existant reste
+  // le filet de sécurité si tous les liens ne tiennent toujours pas.
+  gap: .15rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  @include mobile { display: none; }
+}
+
+.mj-nav-bar__link {
+  position: relative;
+  flex-shrink: 0;
+  font-family: $font-body;
+  font-size: $step-xs;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: rgba($cream, .75);
+  text-decoration: none;
+  padding: .5rem .75rem;
+  transition: color $transition-fast;
+  white-space: nowrap;
+
+  @media (min-width: $bp-md) {
+    font-size: $step-sm;
+  }
+
+  // Soulignement "signet" qui grandit depuis le centre, plutôt qu'un fond
+  // plein — rendu plus fin, cohérent avec l'esprit discret de la charte.
+  &::after {
+    content: '';
+    position: absolute;
+    left: .75rem;
+    right: .75rem;
+    bottom: 3px;
+    height: 2px;
+    background: $brass;
+    transform: scaleX(0);
+    transform-origin: center;
+  }
+
+  &:hover { color: $cream; }
+
+  &.active { color: $brass; }
+
+  &:hover::after,
+  &.active::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mj-nav-bar__link::after {
+    transition: transform $transition-fast;
+  }
+}
+
+// ── Barre d'onglets flottante (mobile uniquement) ────────────────────────────────
+.mj-tab-bar {
+  display: none;
+
+  @include mobile {
+    display: flex;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    z-index: 20;
+    border-radius: $radius-lg;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: rgba($moss, .92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+.mj-tab-bar__item {
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: $nav-item-bg;
-  border: $nav-item-border;
-  border-radius: 15px;
-  padding: clamp(0.6rem, 2vw, 1.2rem) clamp(0.4rem, 1vw, 0.8rem);
+  gap: 2px;
+  min-height: 44px;
+  padding: 4px 2px;
+  border: none;
+  background: none;
+  color: rgba($cream, .7);
+  text-decoration: none;
+  font-family: $font-body;
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .01em;
   cursor: pointer;
-  // float désactivé par défaut — activé seulement si l'utilisateur accepte les animations
-  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  position: relative;
-  overflow: hidden;
-  animation: fadeInUp 0.6s ease-out forwards;
-  animation-delay: calc(var(--item-index) * 0.1s);
-  min-height: clamp(80px, 12vh, 140px);
+  transition: color $transition-fast;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-10px) scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  &.active {
+    color: $brass;
   }
+}
 
-  .nav-content {
+.mj-tab-bar__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 26px;
+  border-radius: $radius-pill;
+  background: rgba($brass, 0);
+  transform: scale(.9);
+  transition: background-color $transition-fast, transform $transition-fast;
+
+  mat-icon {
+    font-size: 22px;
+    height: 22px;
+    width: 22px;
+  }
+}
+
+.mj-tab-bar__item.active .mj-tab-bar__icon {
+  background: rgba($brass, .15);
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mj-tab-bar__item {
+    transition: color $transition-fast, transform $transition-fast;
+
+    &:active { transform: scale(.92); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-tab-bar__icon { transition: none; }
+}
+
+// ── Menu "Plus" (overlay plein écran, ne pousse pas le contenu) ────────────────
+// Note: en panneau "push-down" (max-height dans le flux normal), le CSS scroll
+// anchoring du navigateur recompense le scroll vers l'ancre quand le panneau se
+// referme au même clic — on atterrissait en haut de page au lieu de la section
+// visée. Un overlay fixed sort du flux et évite complètement le problème.
+// Glisse depuis le bas (translateY(100%) → 0) car le déclencheur "Plus" est
+// désormais dans la barre d'onglets basse ; reste sous .mj-tab-bar (z-index
+// 19 < 20) et garde assez de padding-bottom pour ne pas passer dessous.
+.mj-mobile-menu {
+  display: none;
+
+  @include mobile {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    z-index: 1;
-  }
-
-  .nav-icon {
-    width: clamp(2rem, 5vw, 3.5rem);
-    height: clamp(2rem, 5vw, 3.5rem);
-    margin-bottom: 0.5rem;
-    filter: invert(1);
-    transition: $transition-base;
-
-    &:hover {
-      transform: rotate(15deg) scale(1.1);
-    }
-  }
-
-  .nav-title {
-    color: #fcf9ef;
-    font-size: clamp(0.75rem, 1.8vw, 1rem);
-    font-weight: bold;
-    transition: $transition-base;
-    line-height: 1.2;
-    text-align: center;
-
-    &:hover {
-      transform: scale(1.05);
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-    }
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background: radial-gradient(
-      circle at center,
-      rgba(255, 255, 255, 0.3) 0%,
-      rgba(255, 255, 255, 0) 70%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  &:hover::before {
-    opacity: 1;
-  }
-}
-
-// Animations
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-// Media Queries - Regroupées par type de dispositif
-@media (max-width: 480px) {
-  .rustic-title {
-    font-size: clamp(2.2rem, 7vw, 2.5rem);
-
-    &::after {
-      font-size: clamp(1.1rem, 3.5vw, 1.2rem);
-    }
-  }
-
-  .flex-nav {
-    gap: 0.5rem;
-    padding: 0.5rem;
-  }
-
-  .nav-item {
-    flex-basis: clamp(70px, 30%, 100px);
-    min-height: 70px;
-    padding: 0.6rem 0.4rem;
-
-    .nav-icon {
-      width: clamp(1.8rem, 4.5vw, 2rem);
-      height: clamp(1.8rem, 4.5vw, 2rem);
-      margin-bottom: 0.3rem;
-    }
-
-    .nav-title {
-      font-size: clamp(0.7rem, 1.6vw, 0.8rem);
-    }
-  }
-}
-
-@media (min-width: 481px) and (max-width: 1024px) {
-  .flex-nav {
-    max-width: 85%;
-  }
-
-  .nav-item {
-    flex-basis: clamp(90px, 25%, 150px);
-  }
-
-  .rustic-title {
-    margin-bottom: 2rem;
-  }
-}
-
-@media (min-width: 1025px) {
-  .flex-nav {
-    max-width: 80%;
-  }
-
-  .nav-item {
-    flex-basis: clamp(120px, 18%, 180px);
-  }
-}
-
-@media (min-width: 1921px) {
-  .fullscreen-wrapper {
-    justify-content: center;
-    gap: 5vh;
-  }
-
-  .flex-nav {
-    max-width: 1600px;
-  }
-}
-
-// Orientation landscape
-@media (max-height: 500px) and (orientation: landscape) {
-  .fullscreen-wrapper {
-    flex-direction: row;
-    align-items: center;
-    padding: 1rem;
-  }
-
-  .content-overlay {
-    margin: 0 2rem 0 0;
-    flex-shrink: 0;
-    max-width: 40%;
-  }
-
-  .flex-nav {
-    flex: 1;
-    height: 100%;
-    padding: 1rem;
-    align-content: center;
-    margin-bottom: 0;
-    max-height: 90%;
+    z-index: 19;
+    padding-top: 60px;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    background: $moss;
+    transform: translateY(100%);
+    transition: transform $transition-base;
     overflow-y: auto;
 
-    &::-webkit-scrollbar {
-      width: 5px;
-      &-thumb { background-color: rgba(255, 255, 255, 0.3); border-radius: 10px; }
-    }
-  }
-
-  .nav-item {
-    min-height: auto;
-    padding: 0.6rem;
-    flex-basis: clamp(80px, 30%, 120px);
-    margin-bottom: 0.5rem;
+    &.open { transform: translateY(0); }
   }
 }
 
-// Accessibilité — réduit le mouvement
-@media (prefers-reduced-motion: reduce) {
-  .nav-item {
-    animation: none;
-    transition: background-color 0.3s ease;
+.mj-mobile-menu__link {
+  font-family: $font-body;
+  font-size: $step-md;
+  font-weight: 600;
+  color: rgba($cream, .85);
+  text-decoration: none;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid rgba($cream, .1);
 
-    &:hover { transform: scale(1.02); }
-  }
+  &.active { color: $brass; }
+}
 
-  .rustic-title {
-    .letter { transition: none; }
-    &:hover .letter { transform: none; }
-    &::after { transition: none; }
-    &:hover::after { transform: none; }
+// ── Sections ──────────────────────────────────────────────────────────────────
+.mj-section {
+  scroll-margin-top: 72px;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem);
+
+  &--alt { background: $sand; }
+}
+
+// ── Hero (haut de la section Manjocarn) ────────────────────────────────────────
+.mj-hero {
+  padding-top: 0;
+}
+
+.mj-hero__banner {
+  position: relative;
+  min-height: min(70vh, 560px);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  display: flex;
+  align-items: flex-end;
+  background: url("/assets/bg.webp") no-repeat center center / cover;
+}
+
+.mj-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba($truffle, .48);
+}
+
+.mj-hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+  padding: clamp(2rem, 8vw, 4rem) 1rem clamp(2.5rem, 6vw, 4rem);
+}
+
+.mj-surtitle {
+  font-family: $font-mono;
+  font-size: $step-xs;
+  letter-spacing: .2em;
+  color: rgba($brass, .9);
+  margin: 0 0 .5rem;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: '——';
+    display: inline-block;
+    margin: 0 .6em;
+    opacity: .5;
   }
 }
 
-// Animation flottante activée uniquement si l'utilisateur accepte les animations
+.mj-hero__title {
+  font-family: $font-display;
+  font-size: $step-xl;
+  font-weight: 400;
+  color: $cream;
+  margin: 0;
+  line-height: 1;
+}
+
+.mj-tagline {
+  font-family: $font-body;
+  font-style: italic;
+  font-size: $step-sm;
+  color: rgba($cream, .8);
+  margin: .6rem 0 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .nav-item {
-    animation: fadeInUp 0.6s ease-out forwards, float 5s ease-in-out infinite;
-    animation-delay: calc(var(--item-index) * 0.1s);
-  }
+  .mj-hero__title,
+  .mj-tagline,
+  .mj-surtitle { animation: mjFadeUp .6s ease both; }
+
+  .mj-hero__title { animation-delay: .1s; }
+  .mj-tagline     { animation-delay: .2s; }
 }
 
-// Support pour les appareils avec encoche
-@supports (padding-top: env(safe-area-inset-top)) {
-  .fullscreen-wrapper {
-    padding: calc(env(safe-area-inset-top) + clamp(0.5rem, 3vw, 2rem))
-            calc(env(safe-area-inset-right) + clamp(0.5rem, 3vw, 2rem))
-            calc(env(safe-area-inset-bottom) + clamp(0.5rem, 3vw, 2rem))
-            calc(env(safe-area-inset-left) + clamp(0.5rem, 3vw, 2rem));
-  }
+@keyframes mjFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Petits mobiles ────────────────────────────────────────────────────────────
+@media (max-width: 480px) {
+  .mj-nav-bar { padding: .6rem .85rem; gap: .6rem; }
+  .mj-nav-bar__brand { font-size: 1rem; }
 }

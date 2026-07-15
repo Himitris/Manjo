@@ -1,127 +1,65 @@
 @import '../../../variables';
 
 :host {
+  display: block;
+  font-family: $font-body;
+}
+
+// ── Contenu ───────────────────────────────────────────────────────────────────
+.event-content {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  font-family: 'Poppins', sans-serif;
-  background-color: $background-color;
-}
-
-mat-toolbar {
-  justify-content: space-between;
-  height: 64px;
-  font-family: 'Playfair Display', serif;
-  background: rgba($forest-green, 0.9);
-  color: $pale-gold;
-  box-shadow: 0 4px 6px rgba($dark-gray, 0.2);
-
-  span {
-    font-size: 1.8rem;
-    letter-spacing: 1px;
-  }
-
-  button {
-    color: $pale-gold;
-  }
-}
-
-.event-content {
-  flex-grow: 1;
-  padding: 20px;
-  background-color: white;
-  min-width: 400px; // Largeur minimale
-  max-width: 600px; // Largeur maximale
-  padding-bottom: 20px;
-}
-
-ul {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .event-item {
-  padding: 15px 20px;
-  border-bottom: 2px dashed $pale-gold;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-
-  &:last-child {
-    border-bottom: none;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 20px 24px;
+  background: $paper;
+  border: 1px solid rgba($brass, .2);
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-fast, box-shadow $transition-fast;
 
   &:hover {
-    background-color: rgba($peach, 0.2);
-    transform: translateX(10px);
-  }
-
-  &::before {
-    content: '🎉';
-    position: absolute;
-    left: -20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.5rem;
-    opacity: 0;
-    transition: all 0.3s ease;
-  }
-
-  &:hover::before {
-    left: 10px;
-    opacity: 1;
+    transform: translateY(-3px);
+    box-shadow: $shadow-md;
   }
 }
 
 .event-date {
-  color: $rusty-orange;
-  font-weight: 700;
-  font-size: 1.2rem;
-  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-mono;
+  font-size: $step-xs;
+  letter-spacing: .1em;
+  color: $terracotta;
+  font-weight: 500;
   text-transform: uppercase;
+  flex-shrink: 0;
+
+  mat-icon { color: $brass; font-size: 20px; height: 20px; width: 20px; }
 }
 
 .event-description {
-  color: $dark-gray;
-  font-size: 1.1rem;
-  line-height: 1.5;
-  padding-left: 15px;
-  border-left: 4px solid $pale-gold;
-}
-
-// Animation de scintillement
-@keyframes shimmer {
-  0% {background-position: -1000px 0;}
-  100% {background-position: 1000px 0;}
-}
-
-.event-item::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  height: 100%;
-  background: linear-gradient(to right, rgba($pale-gold, 0) 0%, rgba($pale-gold, 0.2) 50%, rgba($pale-gold, 0) 100%);
-  animation: shimmer 3s infinite;
-  transform: translateX(-100%);
+  font-family: $font-body;
+  font-size: $step-sm;
+  color: $stone;
+  line-height: 1.6;
+  padding-left: 14px;
+  border-left: 3px solid rgba($brass, .5);
+  flex: 1;
+  min-width: 200px;
 }
 
 @media screen and (max-width: 480px) {
-  .event-content {
-    min-width: 300px;
-  }
-  
-  h2 {
-    font-size: 1.8rem;
-  }
-
-  .event-date {
-    font-size: 1rem;
-  }
-
-  .event-description {
-    font-size: 0.9rem;
-  }
+  .event-item { padding: 16px; }
+  .event-date { font-size: .75rem; }
+  .event-description { font-size: .875rem; }
 }

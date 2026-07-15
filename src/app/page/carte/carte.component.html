@@ -1,25 +1,23 @@
-<mat-toolbar color="primary">
-    <span>Carte de Manjocarn</span>
-    <button mat-icon-button mat-dialog-close aria-label="Close dialog">
-        <mat-icon>close</mat-icon>
-    </button>
-</mat-toolbar>
+<app-section-header surtitle="La carte" title="La Carte"></app-section-header>
 
 <div class="menu-container">
     <ng-container *ngFor="let type of menuTypes">
-        <mat-card class="menu-card">
-            <mat-card-header>
-                <mat-card-title>{{ type }}</mat-card-title>
-            </mat-card-header>
-            <mat-card-content>
-                <div class="menu-item" *ngFor="let item of filteredMenu(type)">
+        <div class="menu-section">
+            <div class="section-header">
+                <h3 class="section-name">{{ type }}</h3>
+                <div class="section-line"></div>
+            </div>
+            <div class="menu-items-list">
+                <div class="menu-item" *ngFor="let item of filteredMenu(type); let i = index"
+                    appScrollReveal [revealDelay]="(i % 8) * 50">
                     <div class="item-header">
-                        <h3>{{ item.name }}</h3>
-                        <span class="price">{{ item.price | currency:'EUR' }}</span>
+                        <span class="item-name">{{ item.name }}</span>
+                        <span class="item-dots"></span>
+                        <span class="price">{{ item.price | currency:'EUR':'symbol':'1.0-2' }}</span>
                     </div>
-                    <p>{{ item.description }}</p>
+                    <p class="item-desc" *ngIf="item.description">{{ item.description }}</p>
                 </div>
-            </mat-card-content>
-        </mat-card>
+            </div>
+        </div>
     </ng-container>
 </div>

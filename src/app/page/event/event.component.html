@@ -1,16 +1,11 @@
-<mat-toolbar color="primary">
-    <span>Événements</span>
-    <button mat-icon-button mat-dialog-close aria-label="Close dialog">
-        <mat-icon>close</mat-icon>
-    </button>
-</mat-toolbar>
+<app-section-header surtitle="Événements" title="Événements"></app-section-header>
 
-<!-- Structure simplifiée qui s'adapte au contenu -->
 <div class="event-content">
-    <ul>
-        <li *ngFor="let event of events" class="event-item">
-            <div class="event-date">{{ event.date }}</div>
-            <div class="event-description">{{ event.description }}</div>
-        </li>
-    </ul>
+    <div class="event-item" *ngFor="let event of events">
+        <div class="event-date">
+            <mat-icon>event</mat-icon>
+            <span>{{ event.date }}</span>
+        </div>
+        <div class="event-description">{{ event.description }}</div>
+    </div>
 </div>

@@ -1,16 +1,9 @@
-<mat-toolbar color="primary">
-    <span>Le Restaurant</span>
-    <button mat-icon-button mat-dialog-close aria-label="Close dialog">
-        <mat-icon>close</mat-icon>
-    </button>
-</mat-toolbar>
+<app-section-header surtitle="Restaurant" title="Le Restaurant"></app-section-header>
 
 <div class="content-container">
     <mat-card class="info-card ambiance">
-        <mat-card-header>
-            <mat-card-title>Ambiance de la Guinguette</mat-card-title>
-        </mat-card-header>
         <mat-card-content>
+            <h3 class="section-title">Ambiance de la Guinguette</h3>
             <p>Restauration simple et efficace: vous êtes dans une guinguette !!</p>
             <p>Pas de chichi, ambiance détente, on se prélasse à l'ombre du châtaignier.</p>
             <p>Nous travaillons selon les disponibilités du moment avec des produits frais du coin.</p>
@@ -18,21 +11,20 @@
     </mat-card>
 
     <mat-card class="info-card photo">
-        <mat-card-header>
-            <mat-card-title>Photos de Manjocarn</mat-card-title>
-        </mat-card-header>
         <mat-card-content>
+            <h3 class="section-title">Photos de Manjocarn</h3>
             <div class="photo-gallery">
-                <ng-container *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]">
-                    <div class="photo-container" (click)="openFullscreen($event)">
+                <ng-container *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]; let idx = index">
+                    <div class="photo-container" appScrollReveal [revealDelay]="(idx % 8) * 50" (click)="openFullscreen($event)">
                         <img [src]="'../assets/photo/' + i + '.jpg'" [alt]="'Photo de Manjocarn ' + i" loading="lazy">
                     </div>
                 </ng-container>
             </div>
         </mat-card-content>
     </mat-card>
-    
+
     <div class="fullscreen-overlay" (click)="closeFullscreen()">
-        <img src="" alt="Fullscreen image">
-        <span class="close-button">&times;</span>
+        <img src="" alt="Photo agrandie">
+        <button class="close-button" aria-label="Fermer la photo">&times;</button>
     </div>
+</div>

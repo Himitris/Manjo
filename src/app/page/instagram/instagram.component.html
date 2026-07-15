@@ -1,13 +1,7 @@
-<mat-toolbar color="primary">
-    <span class="toolbar-title">Notre galerie Instagram</span>
-    <button mat-icon-button mat-dialog-close aria-label="Close dialog">
-        <mat-icon>close</mat-icon>
-    </button>
-</mat-toolbar>
+<app-section-header surtitle="Instagram" title="Notre galerie Instagram"></app-section-header>
 
 <div class="instagram-container">
     <div class="page-header">
-        <h2 class="fade-in">Nos moments à Manjocarn</h2>
         <p class="fade-in">Découvrez l'ambiance de la guinguette à travers nos publications</p>
     </div>
 
@@ -33,7 +27,7 @@
                 <p *ngIf="featuredPost.caption" class="post-caption">
                   {{ featuredPost.caption }}
                 </p>
-                <a [href]="featuredPost.permalink" target="_blank" class="insta-link">
+                <a [href]="featuredPost.permalink" target="_blank" rel="noopener noreferrer" class="insta-link">
                   <mat-icon>launch</mat-icon>
                   <span>Voir sur Instagram</span>
                 </a>
@@ -55,17 +49,14 @@
     <div *ngIf="!loading && !error" class="regular-posts-section">
         <h3 class="section-title">Toutes nos publications</h3>
         <div class="instagram-grid">
-            <div *ngFor="let post of regularPosts; let i = index" class="instagram-post" [ngClass]="{'fade-in': true, 'portrait-post': isPortraitVideo(i)}"
+            <div *ngFor="let post of regularPosts; let i = index" class="instagram-post fade-in" [ngClass]="{'portrait-post': isPortraitVideo(i)}"
                 [style.animation-delay]="i * 0.1 + 's'">
 
-                <!-- Conteneur du média -->
                 <div class="media-container" [ngClass]="{'portrait-video': isPortraitVideo(i)}">
-                    <!-- Image -->
                     <img *ngIf="post.media_type === 'IMAGE'" [src]="post.media_url"
                         [alt]="post.caption || 'Photo Instagram'" loading="lazy"
                         (click)="openInstaLink(post.permalink)">
 
-                    <!-- Vidéo  -->
                     <div *ngIf="post.media_type === 'VIDEO'" class="video-wrapper">
                         <video controls preload="metadata" playsinline muted
                             poster="{{post.thumbnail_url}}" #videoElement
@@ -78,30 +69,26 @@
                         </div>
                     </div>
 
-                    <!-- Marqueur pour albums photos -->
                     <div *ngIf="post.media_type === 'CAROUSEL_ALBUM'" class="album-badge">
                         <mat-icon>collections</mat-icon>
                     </div>
                 </div>
 
-                <!-- Pied de post avec description et bouton -->
                 <div class="post-footer">
                     <div class="post-info">
                         <p class="post-date">{{ post.timestamp | date:'dd MMM yyyy' }}</p>
-                        
-                        <!-- Description avec toggle -->
                         <p class="post-caption" [class.expanded]="expandedCaptions[i]">
                           <span *ngIf="!expandedCaptions[i] && post.caption && post.caption.length > 120">
                             {{ post.caption | slice:0:120 }}...
-                            <span class="read-more" (click)="expandCaption(i)">Lire plus</span>
+                            <button type="button" class="read-more" (click)="expandCaption(i)">Lire plus</button>
                           </span>
                           <span *ngIf="expandedCaptions[i] || (post.caption && post.caption.length <= 120)">
                             {{ post.caption }}
-                            <span *ngIf="expandedCaptions[i]" class="read-less" (click)="collapseCaption(i)">Réduire</span>
+                            <button type="button" *ngIf="expandedCaptions[i]" class="read-less" (click)="collapseCaption(i)">Réduire</button>
                           </span>
                         </p>
                       </div>
-                    <a [href]="post.permalink" target="_blank" class="insta-link">
+                    <a [href]="post.permalink" target="_blank" rel="noopener noreferrer" class="insta-link">
                         <mat-icon>launch</mat-icon>
                         <span>Voir sur Instagram</span>
                     </a>
@@ -111,7 +98,7 @@
     </div>
 
     <div *ngIf="!loading && !error" class="instagram-footer fade-in">
-        <a href="https://www.instagram.com/manjocarn" target="_blank" class="follow-btn">
+        <a href="https://www.instagram.com/manjocarn" target="_blank" rel="noopener noreferrer" class="follow-btn">
             <mat-icon>person_add</mat-icon>
             Suivez-nous sur Instagram
         </a>

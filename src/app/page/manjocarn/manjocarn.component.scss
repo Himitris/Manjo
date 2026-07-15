@@ -1,128 +1,117 @@
 @import '../../../variables';
 
 :host {
-  display: flex;
-  flex-direction: column;
-  // Remplacer la hauteur fixe par auto
-  height: auto;
-  min-height: 300px;
-  font-family: 'Poppins', sans-serif;
-  background-color: $background-color;
+  display: block;
+  font-family: $font-body;
 }
 
-mat-toolbar {
-  justify-content: space-between;
-  height: 64px;
-  font-family: 'Playfair Display', serif;
-  background-color: $forest-green;
-  color: $pale-gold;
-  box-shadow: 0 2px 10px rgba($dark-gray, 0.2);
-
-  span {
-    font-size: 1.8rem;
-    letter-spacing: 1px;
-  }
-
-  button {
-    color: $pale-gold;
-  }
-}
-
+// ── Contenu ───────────────────────────────────────────────────────────────────
 .manjocarn-content {
-  flex-grow: 1;
-  padding: 20px;
-  padding-bottom: 60px;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 800px;
-  min-width: 200px;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+// ── Repères rapides ───────────────────────────────────────────────────────────
+.quick-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.quick-fact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: .5rem 1rem;
+  background: $paper;
+  border: 1px solid rgba($brass, .3);
+  border-radius: $radius-pill;
+  font-family: $font-body;
+  font-size: $step-xs;
+  font-weight: 600;
+  color: $moss;
+
+  mat-icon {
+    color: $brass;
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+  }
+}
+
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  @include desktop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 20px;
+  }
 }
 
 .title {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.2rem;
-  color: $rusty-orange;
-  margin-bottom: 20px;
+  font-family: $font-display;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 400;
+  color: $terracotta;
+  margin: 0;
   text-align: center;
-  position: relative;
 
   &::after {
     content: '';
     display: block;
-    width: 100px;
-    height: 4px;
-    background-color: $pale-gold;
-    margin: 15px auto 0;
-    border-radius: 2px;
+    width: 48px;
+    height: 2px;
+    background: $brass;
+    margin: 10px auto 0;
   }
 }
 
 h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.8rem;
-  color: $forest-green;
-  margin-top: 30px;
-  margin-bottom: 15px;
-  position: relative;
-  padding-left: 20px;
-
-  &::before {
-    content: '🌿';
-    position: absolute;
-    left: -10px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.5rem;
-  }
+  font-family: $font-display;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: $moss;
+  margin: 0 0 10px;
 }
 
 p {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: $dark-gray;
-  margin-bottom: 15px;
-  transition: transform 0.3s ease;
-
-  &:hover {
-    transform: translateX(10px);
-  }
+  font-family: $font-body;
+  font-size: $step-sm;
+  color: $stone;
+  line-height: 1.75;
+  margin-bottom: 0;
 }
 
-.description,
-.philosophy {
-  background-color: rgba($pale-gold, 0.2);
-  padding: 20px;
-  border-radius: 15px;
-  margin-bottom: 20px;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background-color: rgba($pale-gold, 0.3);
-    box-shadow: 0 5px 15px rgba($dark-gray, 0.1);
-  }
+.description {
+  background: $sand;
+  border-left: 3px solid $brass;
+  border-radius: 0 $radius-md $radius-md 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .philosophy {
-  background-color: rgba($forest-green, 0.1);
-
-  &:hover {
-    background-color: rgba($forest-green, 0.2);
-  }
+  background: rgba($moss, .06);
+  border-left: 3px solid $sage;
+  border-radius: 0 $radius-md $radius-md 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 @media screen and (max-width: 480px) {
-  
-  .title {
-    font-size: 1.8rem;
-  }
-  
-  h2 {
-    font-size: 1.6rem;
-  }
-  
-  p {
-    font-size: 0.9rem;
-  }
+  .title { font-size: 1.4rem; }
+  h2     { font-size: 1.1rem; }
+  p      { font-size: .875rem; }
 }

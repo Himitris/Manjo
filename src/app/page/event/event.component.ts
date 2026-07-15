@@ -6,7 +6,5 @@ import { Component } from '@angular/core';
   styleUrl: './event.component.scss',
 })
 export class EventComponent {
-  events = [
-    { date: 'A venir', description: 'Saison 2025' },
-  ];
+  events = [{ date: 'A venir', description: 'Saison 2026' }];
 }

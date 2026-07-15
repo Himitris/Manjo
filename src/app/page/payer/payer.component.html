@@ -1,23 +1,19 @@
-<mat-toolbar color="primary">
-    <span>Paiements</span>
-    <button mat-icon-button mat-dialog-close aria-label="Close dialog">
-        <mat-icon>close</mat-icon>
-    </button>
-</mat-toolbar>
+<app-section-header surtitle="Paiement" title="Paiements"></app-section-header>
 
 <div class="payer-content">
-    <section class="payment">
-        <h2>Moyens de paiement acceptés</h2>
-        <p>Nous acceptons les paiements par chèque et en espèces directement à notre établissement.</p>
-        <ul>
-            <li>
-                <mat-icon>account_balance_wallet</mat-icon>
-                <span>Chèque : À l'ordre de "Manjocarn"</span>
-            </li>
-            <li>
-                <mat-icon>euro_symbol</mat-icon>
-                <span>Espèces</span>
-            </li>
-        </ul>
-    </section>
+  <p class="lead">
+    Nous acceptons les paiements par chèque et en espèces directement à notre
+    établissement.
+  </p>
+
+  <div class="payment-methods">
+    <div class="payment-method">
+      <mat-icon>account_balance_wallet</mat-icon>
+      <span class="payment-method__name">Chèque</span>
+    </div>
+    <div class="payment-method">
+      <mat-icon>euro_symbol</mat-icon>
+      <span class="payment-method__name">Espèces</span>
+    </div>
+  </div>
 </div>

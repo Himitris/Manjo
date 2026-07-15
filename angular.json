@@ -33,14 +33,10 @@
             "assets": [
               "src/favicon.png",
               "src/assets",
-              "src/admin",
-              "src/assets/settings"
+              "src/admin"
             ],
             "styles": ["src/styles.scss"],
-            "scripts": [
-              "node_modules/gsap/dist/gsap.min.js",
-              "node_modules/gsap/dist/ScrollTrigger.min.js"
-            ],
+            "scripts": [],
             "optimization": {
               "scripts": true,
               "styles": false

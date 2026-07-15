@@ -1,92 +1,109 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles — Charte Rivière & Châtaignier */
 @use '@angular/material' as mat;
 @include mat.core();
 
 @import 'variables';
 
-$md-mcgpalette1: (
-  50 : #eaf5ea,
-  100 : #c9e7cb,
-  200 : #a6d7a8,
-  300 : #82c785,
-  400 : #67bb6a,
-  500 : #4caf50,
-  600 : #45a849,
-  700 : #3c9f40,
-  800 : #339637,
-  900 : #3f51b5,
-  A100 : #c5ffc7,
-  A200 : #92ff95,
-  A400 : #5fff64,
-  A700 : #46ff4b,
-  contrast: (50 : #000000,
+// ── Thème Material — palette vert mousse ──────────────────────────────────────
+$md-moss-palette: (
+  50 : #e8eeea,
+  100 : #c6d4cb,
+  200 : #a0b8a9,
+  300 : #7a9b87,
+  400 : #5e856d,
+  500 : #426f53,
+  600 : #3c674c,
+  700 : #345c43,
+  800 : #2c523a,
+  900 : #2f4434,
+  A100 : #8dffb4,
+  A200 : #5aff93,
+  A400 : #27ff72,
+  A700 : #0dff62,
+  contrast: (
+    50  : #000000,
     100 : #000000,
     200 : #000000,
     300 : #000000,
-    400 : #000000,
-    500 : #000000,
+    400 : #ffffff,
+    500 : #ffffff,
     600 : #ffffff,
     700 : #ffffff,
     800 : #ffffff,
     900 : #ffffff,
-    A100 : #000000,
-    A200 : #000000,
-    A400 : #000000,
-    A700 : #000000,
+    A100: #000000,
+    A200: #000000,
+    A400: #000000,
+    A700: #000000,
   )
 );
 
-$my-primary: mat.define-palette($md-mcgpalette1, 900);
-$my-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+$my-primary: mat.define-palette($md-moss-palette, 900);
+$my-accent:  mat.define-palette(mat.$amber-palette, 600, 400, 800);
 
-$my-theme: mat.define-light-theme((color: (primary: $my-primary,
-        accent: $my-accent,
-      ),
-      typography: mat.define-typography-config(),
-      density: 0,
-    ));
+$my-theme: mat.define-light-theme((
+  color: (primary: $my-primary, accent: $my-accent),
+  typography: mat.define-typography-config(
+    $font-family: 'Spectral, Georgia, serif',
+  ),
+  density: 0,
+));
 
 @include mat.all-component-themes($my-theme);
-// Google Fonts chargées dans index.html — pas de @import ici
 
-html,
-body {
-  // Fallback dvh pour le mobile (barre de navigation du navigateur)
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
+// ── Base ──────────────────────────────────────────────────────────────────────
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: $font-body;
+  background-color: $cream;
+  color: $stone;
+
+  &.mj-no-scroll { overflow: hidden; }
 }
 
-mat-dialog-container {
-  border-radius: 20px;
+h1, h2, h3, h4 {
+  font-family: $font-display;
+  color: $truffle;
+  line-height: 1.05;
 }
 
-// Surcharge des styles Material pour les dialogues adaptatifs.
-// Les sélecteurs CDK donnent une spécificité suffisante sans !important.
-.cdk-overlay-container .adaptive-modal {
-  .mat-mdc-dialog-container {
-    padding: 0;
+// ── Scrollbar discrète globale ────────────────────────────────────────────────
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba($moss, 0.35) transparent;
+}
+
+*::-webkit-scrollbar { width: 5px; }
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba($moss, 0.35);
+  border-radius: 10px;
+}
+
+// ── Révélation au scroll (ScrollRevealDirective) ───────────────────────────────
+// Classes ajoutées par JS uniquement (voir scroll-reveal.directive.ts) : sans
+// JS ou avant hydratation, l'élément n'a ni l'une ni l'autre et reste visible.
+.mj-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease-out, transform .5s ease-out;
+}
+
+.mj-reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
-
-  .mdc-dialog__surface {
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .mat-mdc-dialog-content {
-    padding: 0;
-    margin: 0;
-    display: block;
-  }
 }
-
-// max-height du panneau CDK — l'inline style de CDK nécessite !important ici
-.cdk-overlay-pane {
-  max-height: 95vh !important;
-}
-

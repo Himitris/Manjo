@@ -1,0 +1,37 @@
+@import '../../../variables';
+
+:host {
+  display: block;
+}
+
+.mj-section-header {
+  text-align: center;
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.mj-section-header__surtitle {
+  font-family: $font-mono;
+  font-size: $step-xs;
+  letter-spacing: .18em;
+  color: $sage;
+  text-transform: uppercase;
+  margin: 0 0 .4rem;
+
+  &::before,
+  &::after {
+    content: '——';
+    display: inline-block;
+    margin: 0 .6em;
+    opacity: .5;
+    color: $brass;
+  }
+}
+
+.mj-section-header__title {
+  font-family: $font-display;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 400;
+  color: $truffle;
+  margin: 0;
+  line-height: 1.1;
+}

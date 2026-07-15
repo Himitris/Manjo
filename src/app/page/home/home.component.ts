@@ -5,18 +5,10 @@ import {
   OnDestroy,
   Inject,
   PLATFORM_ID,
+  HostListener,
 } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { isPlatformBrowser } from '@angular/common';
-import { gsap } from 'gsap';
-
-import { RestaurantComponent } from '../restaurant/restaurant.component';
-import { EventComponent } from '../event/event.component';
-import { CarteComponent } from '../carte/carte.component';
-import { PayerComponent } from '../payer/payer.component';
-import { ActiviteComponent } from '../activite/activite.component';
-import { ManjocarnComponent } from '../manjocarn/manjocarn.component';
-import { InstagramComponent } from '../instagram/instagram.component';
+import { Title, Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-home',
@@ -24,130 +16,106 @@ import { InstagramComponent } from '../instagram/instagram.component';
   styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
-  screenWidth = window.innerWidth;
-
-  navItems = [
-    {
-      icon: '/assets/icon/8.png',
-      title: 'Manjocarn',
-      component: ManjocarnComponent,
-    },
-    {
-      icon: '/assets/icon/5.png',
-      title: 'Restaurant',
-      component: RestaurantComponent,
-    },
-    {
-      icon: '/assets/icon/12.png',
-      title: 'La carte',
-      component: CarteComponent,
-    },
-    { icon: '/assets/icon/6.png', title: 'Payer', component: PayerComponent },
-    {
-      icon: '/assets/icon/9.png',
-      title: 'Événements',
-      component: EventComponent,
-    },
-    {
-      icon: '/assets/icon/3.png',
-      title: 'Activités',
-      component: ActiviteComponent,
-    },
-    {
-      icon: '/assets/icon/instagram.png',
-      title: 'Instagram',
-      component: InstagramComponent,
-    },
+  navLinks = [
+    { id: 'manjocarn', label: 'Manjocarn' },
+    { id: 'restaurant', label: 'Restaurant' },
+    { id: 'carte', label: 'La carte' },
+    { id: 'evenements', label: 'Événements' },
+    { id: 'activites', label: 'Activités' },
+    { id: 'payer', label: 'Payer' },
+    { id: 'instagram', label: 'Instagram' },
   ];
 
-  private timeline: gsap.core.Timeline | null = null;
+  // Barre d'onglets mobile : 7 sections ne tiennent pas dans une bottom bar
+  // (3-5 items max pour rester lisible/accessible au pouce). On garde les 4
+  // sections les plus consultées et on renvoie le reste vers l'overlay
+  // "Plus" existant plutôt que d'entasser 7 icônes peu discernables.
+  bottomTabs = [
+    { id: 'manjocarn', label: 'Accueil', icon: 'home' },
+    { id: 'restaurant', label: 'Resto', icon: 'restaurant' },
+    { id: 'carte', label: 'Carte', icon: 'menu_book' },
+    { id: 'evenements', label: 'Events', icon: 'event' },
+  ];
+
+  activeSection = this.navLinks[0].id;
+  menuOpen = false;
+  scrolled = false;
+
+  get isMoreActive(): boolean {
+    return !this.bottomTabs.some((tab) => tab.id === this.activeSection);
+  }
+
+  private observer: IntersectionObserver | null = null;
+
+  toggleMenu(): void {
+    this.setMenuOpen(!this.menuOpen);
+  }
+
+  closeMenu(): void {
+    this.setMenuOpen(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMenu();
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.scrolled = window.scrollY > 48;
+  }
+
+  private setMenuOpen(open: boolean): void {
+    this.menuOpen = open;
+    if (isPlatformBrowser(this.platformId)) {
+      document.body.classList.toggle('mj-no-scroll', open);
+    }
+  }
 
   constructor(
-    public dialog: MatDialog,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) { }
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private titleService: Title,
+    private metaService: Meta
+  ) {}
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
-      window.addEventListener('resize', this.updateScreenWidth.bind(this));
+      this.titleService.setTitle('Manjocarn — La Guinguette au bord de l\'eau');
+      this.metaService.updateTag({
+        name: 'description',
+        content: 'Manjocarn, guinguette au bord de l\'eau en Dordogne. Cuisine locale, magret de canard, événements festifs. Ouvert en saison.'
+      });
     }
   }
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
-      this.initAnimations();
+      this.initSectionObserver();
+      this.onWindowScroll();
     }
   }
 
   ngOnDestroy() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.timeline?.kill();
-      window.removeEventListener('resize', this.updateScreenWidth);
-    }
+    this.observer?.disconnect();
+    this.setMenuOpen(false);
   }
 
-  private updateScreenWidth() {
-    this.screenWidth = window.innerWidth;
-  }
+  private initSectionObserver(): void {
+    const sections = document.querySelectorAll('.mj-section');
+    if (!sections.length) return;
 
-  private initAnimations(): void {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    this.timeline = gsap.timeline({
-      defaults: {
-        ease: 'power2.out',
-        force3D: true,
-        overwrite: 'auto',
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            this.activeSection = entry.target.id;
+          }
+        }
       },
-    });
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+    );
 
-    if (prefersReducedMotion) {
-      this.animateWithReducedMotion();
-    } else {
-      this.animateTitle();
-      this.animateNavItems();
-    }
-  }
-
-  private animateWithReducedMotion(): void {
-    const titleElement = document.querySelector('.rustic-title');
-    const navItems = document.querySelectorAll('.nav-item');
-
-    if (titleElement) {
-      gsap.set(titleElement, { opacity: 1, y: 0 });
-    }
-    if (navItems.length > 0) {
-      gsap.set(navItems, { opacity: 1, y: 0 });
-    }
-  }
-
-  private animateTitle(): void {
-    const titleElement = document.querySelector('.rustic-title');
-    if (titleElement) {
-      this.timeline?.from(titleElement, { y: 30, opacity: 0, duration: 0.8 });
-    }
-  }
-
-  private animateNavItems(): void {
-    const navItems = document.querySelectorAll('.nav-item');
-    if (navItems.length > 0) {
-      this.timeline?.from(
-        navItems,
-        { y: 20, opacity: 0, duration: 0.5, stagger: 0.1 },
-        '-=0.3'
-      );
-    }
-  }
-
-  openDialog(item: any) {
-    this.dialog.open(item.component, {
-      width: item.title === 'La carte' ? '95vw' : 'auto',
-      height: 'auto',
-      maxWidth: '95vw',
-      maxHeight: '90vh',
-      panelClass: 'adaptive-modal',
-      enterAnimationDuration: '300ms',
-      exitAnimationDuration: '200ms',
-    });
+    sections.forEach((section) => this.observer?.observe(section));
   }
 }
