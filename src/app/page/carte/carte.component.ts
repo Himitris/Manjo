@@ -21,7 +21,10 @@ export class CarteComponent {
 
   public filteredMenu(type: string): MenuItem[] {
     if (!this.menuCache.has(type)) {
-      this.menuCache.set(type, this.menuItems.filter(item => item.type === type));
+      this.menuCache.set(
+        type,
+        this.menuItems.filter((item) => item.type === type),
+      );
     }
     return this.menuCache.get(type)!;
   }
@@ -54,25 +57,27 @@ export class CarteComponent {
     {
       name: 'Saucisse',
       price: 12,
-      description: 'Saucisse grillée servie avec frite maison et salade',
+      description:
+        'Saucisse de Toulouse grillée servie avec frite maison et salade',
       type: 'Plat',
     },
     {
       name: "Saucisse Piment d'espelette 500g",
       price: 32,
-      description: "Saucisse porc noir au piment d'espelette à partager — selon arrivage",
+      description:
+        "Saucisse porc noir au piment d'espelette à partager — selon arrivage",
       type: 'Plat',
     },
     {
-      name: 'Salade 3 fromages',
+      name: 'Salade de fromages',
       price: 16.5,
-      description: 'Salade fraîche avec 3 fromage (Chèvre, Roquefort, Emmental)',
+      description: 'Salade fraîche avec fromage (Chèvre, Roquefort)',
       type: 'Plat',
     },
     {
       name: 'Salade Gésiers',
       price: 18.5,
-      description: 'Salade végétarienne colorée avec des légumes frais',
+      description: 'Salade fraîche avec gésiers de canard confits',
       type: 'Plat',
     },
     {
@@ -94,15 +99,10 @@ export class CarteComponent {
       type: 'Enfant',
     },
     {
-      name: 'Paté porc noir',
+      name: "Paté piment d'espelette ou rillette",
       price: 9,
-      description: "Paté de porc noir au piment d'espelette 130g",
-      type: 'Entrée',
-    },
-    {
-      name: 'Rillette porc/canard',
-      price: 9,
-      description: "Rillette porc et canard 200g",
+      description:
+        "Paté de porc noir au piment d'espelette ou Rillette à partager",
       type: 'Entrée',
     },
     {
