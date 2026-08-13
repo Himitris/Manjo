@@ -76,15 +76,16 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private titleService: Title,
-    private metaService: Meta
+    private metaService: Meta,
   ) {}
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
-      this.titleService.setTitle('Manjocarn — La Guinguette au bord de l\'eau');
+      this.titleService.setTitle("Manjocarn — La Guinguette au bord de l'eau");
       this.metaService.updateTag({
         name: 'description',
-        content: 'Manjocarn, guinguette au bord de l\'eau en Dordogne. Cuisine locale, magret de canard, événements festifs. Ouvert en saison.'
+        content:
+          "Manjocarn, guinguette au bord de l'eau. Cuisine locale, magret de canard, événements festifs. Ouvert en saison.",
       });
     }
   }
@@ -113,7 +114,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
           }
         }
       },
-      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
     );
 
     sections.forEach((section) => this.observer?.observe(section));
