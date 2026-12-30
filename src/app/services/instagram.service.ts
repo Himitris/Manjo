@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { environment } from '../../environments/environment';
 
 export interface InstagramMedia {
   id: string;
@@ -18,27 +17,18 @@ export interface InstagramMedia {
   providedIn: 'root'
 })
 export class InstagramService {
-  // Détecter l'environnement de production
-  private isProduction = window.location.hostname !== 'localhost';
-  private netlifyFunctionsAvailable = false; // À définir lors de l'init
+  // Toujours passer par la fonction Netlify : elle seule connaît le jeton
+  // Instagram, qui ne doit jamais se trouver dans le code envoyé au navigateur.
+  // En local, on appelle celle du site en ligne.
+  private readonly functionUrl =
+    (window.location.hostname === 'localhost' ? 'https://manjocarn.com' : '') +
+    '/.netlify/functions/instagram';
 
-  constructor(private http: HttpClient) {
-    // Vérifier si nous sommes sur Netlify avec des fonctions disponibles
-    // Vous pouvez ajuster cette logique selon votre configuration
-    this.netlifyFunctionsAvailable = this.isProduction;
-  }
+  constructor(private http: HttpClient) {}
 
   getMedia(limit: number = 9): Observable<InstagramMedia[]> {
-    let apiUrl: string;
-    
-    if (this.netlifyFunctionsAvailable) {
-      // Utiliser la fonction Netlify
-      apiUrl = `/.netlify/functions/instagram?limit=${limit}`;
-    } else {
-      // Appel direct à l'API Instagram (pour le développement)
-      apiUrl = `https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,permalink,thumbnail_url,timestamp&access_token=${environment.instagramToken}&limit=${limit}`;
-    }
-    
+    const apiUrl = `${this.functionUrl}?limit=${limit}`;
+
     return this.http.get<any>(apiUrl).pipe(
       map(response => {
         // Gérer à la fois la réponse directe de l'API et celle de notre fonction Netlify
